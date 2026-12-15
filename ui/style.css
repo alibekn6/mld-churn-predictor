@@ -3,12 +3,12 @@
   --olive:#626d1e; --ink:#22251a; --rule:#dadbc9; --muted:#61634f;
   color:var(--ink); font:15px "Helvetica Neue",Arial,sans-serif;
 }
-header, footer, strong, .examples {display:flex;align-items:center;gap:8px}
+header, footer, .examples {display:flex;align-items:center;gap:8px}
 header, footer {justify-content:space-between}
 header {height:72px;border-bottom:1px solid var(--rule)}
-strong {font:600 26px/1 SpaceGrotesk,sans-serif;letter-spacing:-1.2px}
+.brand strong {display:block;margin-bottom:3px;font:600 26px/1 SpaceGrotesk,sans-serif;letter-spacing:-1.2px}
 .brand span {display:block;color:var(--muted);font-size:11px;line-height:14px;white-space:nowrap}
-svg,a,small {color:var(--olive)}
+a,small {color:var(--olive)}
 button,input,select {font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:9px;padding:10px 15px}
 button {font-size:14px;font-weight:500;cursor:pointer}
 button:hover {border-color:var(--ink)}
