@@ -71,8 +71,8 @@ font = b64encode((UI / "fonts" / "SpaceGrotesk.ttf").read_bytes()).decode()
 st.html(f"""<style>
 @font-face {{font-family:SpaceGrotesk;src:url(data:font/ttf;base64,{font});font-weight:600}}
 [data-testid="stMainBlockContainer"] {{padding:0 4% 1rem;max-width:1240px}}
-[data-testid="stHeader"] {{background:transparent;pointer-events:none}}
-[data-testid="stToolbar"] {{pointer-events:auto}}
+[data-testid="stHeader"]:empty {{pointer-events:none;background:transparent}}
+body:has([data-testid="stToolbar"]) [data-testid="stMainBlockContainer"] {{padding-top:3.75rem}}
 </style>""")
 predictor = st.components.v2.component(
     "churn_predictor",
