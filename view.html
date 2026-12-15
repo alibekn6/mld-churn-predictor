@@ -1,0 +1,40 @@
+<div class="app">
+  <header>
+    <strong><svg width="36" height="35" viewBox="0 0 36 35" aria-hidden="true"><path d="M3 19v3m7-10v15m8-23v27m8-21v15m7-10v4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>MLD</strong>
+    <button id="about">About model ↗</button>
+  </header>
+  <main>
+    <h1>Customer churn predictor</h1>
+    <p>Enter a telecom customer’s details to predict whether they’ll leave the service.</p>
+    <div class="workspace">
+      <form>
+        <div class="examples"><span>Load example</span><button type="button" id="first">Customer A</button><button type="button" id="second">Customer B</button><button type="button" id="reset">↺ Reset</button></div>
+        <div class="fields"></div>
+        <button class="run">Predict churn <span aria-hidden="true">→</span></button>
+      </form>
+      <aside aria-live="polite">
+        <div class="tag">Prediction · SVM</div>
+        <h2 id="verdict"></h2><p id="detail"></p>
+        <canvas aria-hidden="true"></canvas>
+      </aside>
+    </div>
+  </main>
+  <footer><span>Team MLD · Project 17</span><span>Introduction to Machine Learning</span></footer>
+  <dialog aria-labelledby="model-title">
+    <h2 id="model-title">About the model</h2>
+    <p>We trained on 2,280 records from the <a href="https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset" target="_blank" rel="noopener">UCI Iranian Churn dataset</a> after removing duplicates and setting aside 570 customers for testing.</p>
+    <p>Our support vector machine (RBF kernel, C = 100) had the highest average churn F1 across five training folds.</p>
+    <table>
+      <thead><tr><th>Model</th><th>CV F1</th><th>Test F1</th></tr></thead>
+      <tbody>
+        <tr><td>Logistic regression</td><td>0.622</td><td>0.636</td></tr>
+        <tr><td>KNN</td><td>0.842</td><td>0.862</td></tr>
+        <tr><td>Decision tree</td><td>0.824</td><td>0.809</td></tr>
+        <tr><td>SVM</td><td>0.860</td><td>0.854</td></tr>
+      </tbody>
+    </table>
+    <p>Test accuracy: 95.4%. The SVM found 76 of 89 customers who left, missed 13 and incorrectly flagged 13 of the 481 who stayed. Results may differ for other providers.</p>
+    <p>Use totals for the first nine months. Charge is a level from 0 to 10, and customer value is the provider’s score. The saved pipeline calculates average call duration and a zero-usage flag, encodes plan and status, and scales numeric features.</p>
+    <button id="close">Close</button>
+  </dialog>
+</div>

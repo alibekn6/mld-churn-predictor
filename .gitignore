@@ -1,0 +1,16 @@
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+.venv/
+__pycache__/
+.DS_Store
+.streamlit/secrets.toml
+.beads/
+.agents/
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
