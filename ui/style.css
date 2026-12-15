@@ -7,6 +7,7 @@ header, footer, strong, .examples {display:flex;align-items:center;gap:8px}
 header, footer {justify-content:space-between}
 header {height:72px;border-bottom:1px solid var(--rule)}
 strong {font:600 26px/1 SpaceGrotesk,sans-serif;letter-spacing:-1.2px}
+.brand span {display:block;color:var(--muted);font-size:11px;line-height:14px;white-space:nowrap}
 svg,a,small {color:var(--olive)}
 button,input,select {font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:9px;padding:10px 15px}
 button {font-size:14px;font-weight:500;cursor:pointer}
