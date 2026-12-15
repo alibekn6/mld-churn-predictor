@@ -17,9 +17,19 @@ python -m streamlit run app.py
 
 On Streamlit Community Cloud select `main`, `app.py`, Python 3.13 and public access. Neither a dataset nor credentials are needed at runtime.
 
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| [`app.py`](app.py) | Streamlit entry point, input validation and inference |
+| [`ml/`](ml/) | Saved SVM pipeline, preprocessing and offline training |
+| [`ui/`](ui/) | HTML, CSS, JavaScript and local fonts |
+| [`.streamlit/`](.streamlit/) | Theme and runtime settings |
+| [`requirements.txt`](requirements.txt) | Pinned Python dependencies |
+
 ## How it works
 
-`view.html`, `style.css` and `view.js` implement a Streamlit component. Its submit event sends the 12 fields to `app.py` for validation and inference. `st.cache_resource` loads the saved `model.joblib` once per server process. Customer inputs are held in session state.
+The component in `ui/` sends the 12 fields to `app.py` for validation and inference. `st.cache_resource` loads the saved `ml/model.joblib` once per server process. Customer inputs are held in session state.
 
 The [UCI Iranian Churn dataset](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset) has 3,150 records. We removed 300 duplicates before a stratified 80/20 split (seed 42). We dropped Age Group, encoded status and tariff, added a zero-usage indicator and average call duration, and standardized only nonbinary features using training statistics. The model is an RBF SVM with C = 100, selected by mean 5-fold training F1 (0.860).
 
@@ -28,7 +38,7 @@ Test set: 468 true negatives, 13 false positives, 13 false negatives and 76 true
 Optional offline rebuild using the original CSV:
 
 ```sh
-python train_model.py "/path/to/Customer Churn.csv"
+python -m ml.train_model "/path/to/Customer Churn.csv"
 ```
 
-Space Grotesk is distributed under the SIL Open Font License (see `OFL.txt`).
+Space Grotesk is distributed under the [SIL Open Font License](ui/fonts/OFL.txt).

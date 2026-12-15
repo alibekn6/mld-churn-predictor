@@ -10,7 +10,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from sklearn.svm import SVC
 
-from preprocessing import BINARY, FIELDS, features, scale
+from .preprocessing import BINARY, FIELDS, features, scale
 
 
 def export(csv):

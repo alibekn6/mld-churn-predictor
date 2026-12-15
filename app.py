@@ -6,9 +6,10 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-from preprocessing import FIELDS
+from ml.preprocessing import FIELDS
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent
+UI = ROOT / "ui"
 st.set_page_config(page_title="Customer churn predictor · MLD", layout="wide")
 
 # Dataset field, display label, minimum, maximum, optional category labels.
@@ -43,7 +44,7 @@ EXAMPLES = [
 
 @st.cache_resource
 def load_model():
-    return joblib.load(ROOT / "model.joblib")
+    return joblib.load(ROOT / "ml" / "model.joblib")
 
 
 def predict(values):
@@ -66,7 +67,7 @@ def submit():
     st.session_state.response = {"values": values, **predict(values)}
 
 
-font = b64encode((ROOT / "SpaceGrotesk.ttf").read_bytes()).decode()
+font = b64encode((UI / "fonts" / "SpaceGrotesk.ttf").read_bytes()).decode()
 st.html(f"""<style>
 @font-face {{font-family:SpaceGrotesk;src:url(data:font/ttf;base64,{font});font-weight:600}}
 [data-testid="stMainBlockContainer"] {{padding:0 4% 1rem;max-width:1240px}}
@@ -75,9 +76,9 @@ st.html(f"""<style>
 </style>""")
 predictor = st.components.v2.component(
     "churn_predictor",
-    html=(ROOT / "view.html").read_text(),
-    css=(ROOT / "style.css").read_text(),
-    js=(ROOT / "view.js").read_text(),
+    html=(UI / "view.html").read_text(),
+    css=(UI / "style.css").read_text(),
+    js=(UI / "view.js").read_text(),
 )
 if "response" not in st.session_state:
     st.session_state.response = {"values": EXAMPLES[0], **predict(EXAMPLES[0])}
